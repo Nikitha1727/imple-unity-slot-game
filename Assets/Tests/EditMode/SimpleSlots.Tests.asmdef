@@ -1,0 +1,12 @@
+{
+  "name": "SimpleSlots.Tests",
+  "references": [
+    "SimpleSlots"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
