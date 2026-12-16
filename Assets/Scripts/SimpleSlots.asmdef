@@ -1,0 +1,6 @@
+{
+  "name": "SimpleSlots",
+  "references": [
+    "Unity.ugui"
+  ]
+}
