@@ -4,6 +4,9 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/SlotGame.unity
+    guid: d0adcd5004e484b19ae60132c815627f
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

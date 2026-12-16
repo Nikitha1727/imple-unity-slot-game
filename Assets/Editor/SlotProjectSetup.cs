@@ -180,6 +180,12 @@ public static class SlotProjectSetup
         });
         if (report.summary.result != BuildResult.Succeeded)
             throw new System.Exception("WebGL build failed: " + report.summary.result);
+        // Keep Unity's standard page responsive without changing the game layout.
+        File.Copy("Assets/UI/WebGLPage.css", "Build/WebGL/TemplateData/game-page.css", true);
+        const string indexPath = "Build/WebGL/index.html";
+        string page = File.ReadAllText(indexPath);
+        page = page.Replace("</head>", "<link rel=\"stylesheet\" href=\"TemplateData/game-page.css\">\n</head>");
+        File.WriteAllText(indexPath, page);
         Debug.Log("WebGL build finished in Build/WebGL.");
     }
 

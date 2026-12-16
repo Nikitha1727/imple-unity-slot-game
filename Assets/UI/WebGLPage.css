@@ -1,0 +1,12 @@
+/* Keep the desktop game visible inside smaller browser windows. */
+body { background: #101327; }
+#unity-container.unity-desktop {
+  width: min(1280px, 100vw, calc(177.777778vh - 67.555556px));
+}
+.unity-desktop #unity-canvas {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+#unity-footer { height: 38px; background: white; }
