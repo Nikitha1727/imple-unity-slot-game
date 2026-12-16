@@ -1,5 +1,7 @@
 # Simple Unity Slot Game
 
+**[Play the game online](https://nikitha1727.github.io/imple-unity-slot-game/)**
+
 A small three-reel slot machine made with the supplied assignment artwork and Unity UI.
 
 **Included:** complete Unity project, saved game scene, reusable reel prefab, and a playable WebGL build in `Build/WebGL`. Unity tests pass: **7 EditMode + 1 PlayMode**. See [VALIDATION.md](VALIDATION.md).
@@ -33,6 +35,8 @@ With these equal probabilities and payouts the theoretical return is 78.125%; sh
 Only the centre row counts. The partial symbols above and below are animation, not additional paylines.
 
 ## WebGL build
+
+The public game is hosted on GitHub Pages from the `gh-pages` branch. The same Unity-generated build is included below in `Build/WebGL`.
 
 In Unity choose **Slot Game → Build WebGL**. The output goes into `Build/WebGL`.
 The menu uses uncompressed WebGL files so a simple HTTP server can serve them. It also applies the CSS in `Assets/UI/WebGLPage.css` so the desktop game fits smaller browser windows.
@@ -114,6 +118,26 @@ git push -u origin main
 
 The saved Unity scene, prefab, `.meta` files and generated `Build/WebGL` files are included. Submit this repository link. Unity caches (`Library`, `Temp`, `Logs`) are ignored.
 Artwork comes from the supplied assignment ZIP; no third-party asset ownership is claimed.
+
+## Requirements covered
+
+The supplied assignment brief is recorded in [ASSIGNMENT.md](ASSIGNMENT.md). The game stays small so a beginner can follow and explain each class.
+
+- [x] Unity project using the provided slot-machine and symbol artwork.
+- [x] Win only when all three centre symbols match.
+- [x] Independent, equal-chance RNG draws for each reel.
+- [x] Smooth vertical reel motion, eased slowdown and staggered stops.
+- [x] Consistent symbol sizes and exact final alignment.
+- [x] Visible winning combinations, payout amounts and simulated credits.
+- [x] Separate classes for game rules, credits, animation and game control.
+- [x] Clear variable names, Inspector settings and comments on RNG and easing.
+- [x] Organized Scripts, Prefabs, Animations, UI and Sounds folders.
+- [x] Full source, saved scene/prefab and generated WebGL files in this public repository.
+- [x] README with overview, run instructions, approach and bonus-feature scope.
+- [x] Meaningful Git commits and saved Unity test reports.
+- [x] Public playable deployment, linked at the top of this README.
+
+Bonus features are optional and were omitted. `Animations/` and `Sounds/` are reserved folders; the reels use a coroutine and this version has no audio.
 
 ## Assignment criteria
 

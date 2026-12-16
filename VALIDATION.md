@@ -31,3 +31,9 @@ python3 Tools/serve_webgl.py
 ```
 
 Open http://localhost:8000 in a desktop browser. Mobile browsers were not part of this validation.
+
+## Public deployment
+
+The game is deployed on GitHub Pages at [https://nikitha1727.github.io/imple-unity-slot-game/](https://nikitha1727.github.io/imple-unity-slot-game/). The `gh-pages` branch contains the browser files; `main` contains the full Unity project and the same build in `Build/WebGL`.
+
+The public HTTPS game was checked in a browser: the supplied artwork and payout table load, Spin deducts 10 credits, the reels stop aligned, the result appears, and Reset restores 1,000 credits.
