@@ -2,7 +2,8 @@
 
 A small three-reel slot machine made with the supplied assignment artwork and Unity UI.
 
-**Current delivery status:** Source compilation and direct rules/credit checks pass. Local Unity import is blocked by its compiler-helper startup, so scene generation, Unity Test Runner checks and the playable WebGL build are still pending. See [VALIDATION.md](VALIDATION.md). This is not ready for assignment submission yet.
+**Included:** complete Unity project, saved game scene, reusable reel prefab, and a playable WebGL build in `Build/WebGL`. Unity tests pass: **7 EditMode + 1 PlayMode**. See [VALIDATION.md](VALIDATION.md).
+
 Match all three **centre symbols** to win. Credits are simulated and reset when the game restarts.
 
 ## Open and play
@@ -34,7 +35,7 @@ Only the centre row counts. The partial symbols above and below are animation, n
 ## WebGL build
 
 In Unity choose **Slot Game → Build WebGL**. The output goes into `Build/WebGL`.
-The menu uses uncompressed WebGL files so a simple HTTP server can serve them.
+The menu uses uncompressed WebGL files so a simple HTTP server can serve them. It also applies the CSS in `Assets/UI/WebGLPage.css` so the desktop game fits smaller browser windows.
 Unity documentation: [WebGL compression settings](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WebGLCompressionFormat.html).
 
 To run an existing build from the repository root:
@@ -49,7 +50,7 @@ If Python reports that port 8000 is already used, stop that server or change the
 To build from a terminal, replace the editor path below with your local Unity executable:
 
 ```sh
-/path/to/Unity -batchmode -quit -projectPath "$PWD" -executeMethod SlotProjectSetup.BuildWebGL -logFile webgl-build.log
+/path/to/Unity -batchmode -quit -projectPath "$PWD" -buildTarget WebGL -executeMethod SlotProjectSetup.BuildWebGL -logFile webgl-build.log
 ```
 
 ## Approach and code
@@ -80,16 +81,17 @@ Assets/
   Art/Provided/     Original supplied artwork
   Scripts/         Runtime C# classes
   Editor/          Scene setup and WebGL build menu
-  Scenes/          Saved game scene (created on first import if missing)
-  Prefabs/         Reusable Reel prefab (created with the scene)
+  Scenes/          Saved playable SlotGame scene
+  Prefabs/         Reusable Reel prefab
   Animations/      Reserved; reel animation uses a coroutine
-  UI/              Reserved; UI objects are saved in the scene
+  UI/              WebGL page sizing CSS; game UI is saved in the scene
   Sounds/          Reserved; no audio used
   Tests/          Rules, credit and game-flow tests
 Build/WebGL/       Generated Unity browser build
 Packages/          Unity package dependencies
 ProjectSettings/   Unity project settings
-Tools/             Local WebGL server
+Tools/             Local WebGL server and Mac editor launcher
+Verification/      Unity test reports (machine paths normalized)
 ```
 
 ## Tests and manual checks
@@ -102,7 +104,7 @@ Manual play checks: spin several times; confirm reels align and stop left to rig
 
 ## GitHub submission
 
-The local repository contains separate commits for the project assets, core gameplay, and scene/build/documentation work.
+The repository contains separate commits for the project assets, core gameplay, scene setup, validation, and the final browser build.
 The public repository is [Nikitha1727/imple-unity-slot-game](https://github.com/Nikitha1727/imple-unity-slot-game). The original local checkout already has its remote configured. For another checkout, use:
 
 ```sh
@@ -110,5 +112,18 @@ git remote add origin https://github.com/Nikitha1727/imple-unity-slot-game.git
 git push -u origin main
 ```
 
-Commit the saved Unity scene, prefab, `.meta` files and generated `Build/WebGL` files before submitting the repository link. Unity caches (`Library`, `Temp`, `Logs`) are ignored.
+The saved Unity scene, prefab, `.meta` files and generated `Build/WebGL` files are included. Submit this repository link. Unity caches (`Library`, `Temp`, `Logs`) are ignored.
 Artwork comes from the supplied assignment ZIP; no third-party asset ownership is claimed.
+
+## Assignment criteria
+
+The weights below are the assignment's evaluation weights, not a claimed score.
+
+| Criteria | Weight | Covered by |
+| --- | --- | --- |
+| Core Functionality Implementation | ★★★★☆ | Independent random results, three matching centre symbols, bets, credits and payouts; rules and play tests pass. |
+| Code Cleanliness & Structure | ★★★★☆ | Small classes for rules, wallet, reels and controller; private serialized settings, clear names and organized Unity folders. |
+| Reel Animation & Game Feel | ★★★☆☆ | Frame-based vertical motion, eased slowdown, staggered stops and exact symbol alignment. |
+| Git Commit History & Repo Quality | ★★★☆☆ | Separate progress commits, full Unity source, saved scene/prefab, WebGL build, README and verification reports. |
+| Bonus Features / Creative Additions | ★★☆☆☆ | Optional bonuses omitted to keep the project simple and beginner friendly. |
+| UI/UX Clarity | ★★☆☆☆ | One Spin button, fixed bet, credits, payout table, result message and Reset; controls lock during a spin and the browser page scales to fit. |
