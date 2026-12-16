@@ -1,11 +1,13 @@
 # Simple Unity Slot Game
 
 A small three-reel slot machine made with the supplied assignment artwork and Unity UI.
+
+**Current delivery status:** Source compilation and direct rules/credit checks pass. Local Unity import is blocked by its compiler-helper startup, so scene generation, Unity Test Runner checks and the playable WebGL build are still pending. See [VALIDATION.md](VALIDATION.md). This is not ready for assignment submission yet.
 Match all three **centre symbols** to win. Credits are simulated and reset when the game restarts.
 
 ## Open and play
 
-1. Install **Unity 6.0 LTS (6000.0.62f1)** with **Web Build Support** in Unity Hub.
+1. Install **Unity 6.0 LTS (6000.0.62f1)** with **Web Build Support** in Unity Hub. Both are already installed on the original Mac in `/Applications/Unity/Hub/Editor/6000.0.62f1`.
 2. Clone this repository, then in Hub choose **Add → Add project from disk** and select the repository folder (the folder containing `Assets`, `Packages` and `ProjectSettings`).
 3. Let Unity import the assets and packages. On the first import the editor setup script creates the game scene and Reel prefab if the scene is missing.
 4. Choose **Slot Game → Open Game Scene**, then press **Play**.
@@ -83,7 +85,7 @@ Assets/
   Animations/      Reserved; reel animation uses a coroutine
   UI/              Reserved; UI objects are saved in the scene
   Sounds/          Reserved; no audio used
-  Tests/EditMode/  Rules and credit tests
+  Tests/          Rules, credit and game-flow tests
 Build/WebGL/       Generated Unity browser build
 Packages/          Unity package dependencies
 ProjectSettings/   Unity project settings
@@ -92,8 +94,8 @@ Tools/             Local WebGL server
 
 ## Tests and manual checks
 
-Open **Window → General → Test Runner → EditMode → Run All**.
-Tests cover all 64 symbol combinations, payout totals, invalid input, spending, insufficient credits and reset.
+Open **Window → General → Test Runner**, then run both the **EditMode** and **PlayMode** tabs.
+EditMode tests cover all 64 symbol combinations, payout totals, invalid input, spending, insufficient credits and reset. The PlayMode test checks duplicate-spin protection, control locking, reel alignment and reset in the actual scene.
 See `VALIDATION.md` for what has actually been verified in this delivery.
 
 Manual play checks: spin several times; confirm reels align and stop left to right; confirm repeated clicks cannot charge additional bets; check a three-symbol win against the table; spend down the balance and reset; repeat in the browser build.
@@ -101,10 +103,10 @@ Manual play checks: spin several times; confirm reels align and stop left to rig
 ## GitHub submission
 
 The local repository contains separate commits for the project assets, core gameplay, and scene/build/documentation work.
-Create an empty **public** GitHub repository named `simple-unity-slot-game`, then from this folder:
+The public repository is [Nikitha1727/imple-unity-slot-game](https://github.com/Nikitha1727/imple-unity-slot-game). The original local checkout already has its remote configured. For another checkout, use:
 
 ```sh
-git remote add origin https://github.com/YOUR_USERNAME/simple-unity-slot-game.git
+git remote add origin https://github.com/Nikitha1727/imple-unity-slot-game.git
 git push -u origin main
 ```
 

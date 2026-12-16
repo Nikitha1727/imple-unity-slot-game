@@ -96,6 +96,15 @@ public static class SlotProjectSetup
         Reel[] reels = new Reel[3];
         for (int i = 0; i < reels.Length; i++)
         {
+            if (i > 0)
+            {
+                var existingPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Reel.prefab");
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(existingPrefab, canvas);
+                instance.name = "Reel " + (i + 1);
+                instance.GetComponent<RectTransform>().anchoredPosition = new Vector2(-300 + i * 104, -20.4f);
+                reels[i] = instance.GetComponent<Reel>();
+                continue;
+            }
             GameObject window = Rect("Reel " + (i + 1), canvas,
                 new Vector2(-300 + i * 104, -20.4f), new Vector2(88, 140));
             window.AddComponent<RectMask2D>();

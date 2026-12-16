@@ -1,0 +1,10 @@
+{
+  "name": "SimpleSlots.PlayModeTests",
+  "references": [
+    "SimpleSlots",
+    "UnityEngine.UI"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
