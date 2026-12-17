@@ -4,7 +4,7 @@ namespace SimpleSlots
 {
     public class CreditWallet
     {
-        public int Balance { get; private set; }
+        public long Balance { get; private set; }
         private readonly int startingCredits;
 
         public CreditWallet(int startingCredits)

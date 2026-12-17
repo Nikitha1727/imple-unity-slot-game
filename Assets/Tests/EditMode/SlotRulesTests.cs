@@ -70,4 +70,63 @@ public class SlotRulesTests
         Assert.Throws<ArgumentOutOfRangeException>(() => wallet.AddPayout(-10));
         Assert.That(wallet.Balance, Is.EqualTo(100));
     }
+
+    [Test]
+    public void MissingResultsAndMultipliersAreRejected()
+    {
+        Assert.Throws<ArgumentException>(() => SlotRules.CalculatePayout(null, 10, multipliers));
+        Assert.Throws<ArgumentException>(() => SlotRules.CalculatePayout(new int[0], 10, multipliers));
+        Assert.Throws<ArgumentException>(() => SlotRules.CalculatePayout(new int[4], 10, multipliers));
+        Assert.Throws<ArgumentException>(() => SlotRules.CalculatePayout(new[] { 0, 0, 0 }, 10, null));
+        Assert.Throws<ArgumentException>(() => SlotRules.CalculatePayout(new[] { 0, 0, 0 }, 10, new int[0]));
+    }
+
+    [TestCase(0)]
+    [TestCase(1)]
+    [TestCase(2)]
+    public void InvalidSymbolInAnyReelIsRejected(int reel)
+    {
+        int[] results = { 0, 0, 0 };
+        results[reel] = 4;
+        Assert.Throws<ArgumentOutOfRangeException>(() => SlotRules.CalculatePayout(results, 10, multipliers));
+    }
+
+    [TestCase(0)]
+    [TestCase(-1)]
+    public void InvalidMultiplierIsRejected(int multiplier)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            SlotRules.CalculatePayout(new[] { 0, 0, 0 }, 10, new[] { multiplier }));
+    }
+
+    [Test]
+    public void PayoutOverflowIsRejectedInsteadOfWrapping()
+    {
+        Assert.Throws<OverflowException>(() =>
+            SlotRules.CalculatePayout(new[] { 0, 0, 0 }, int.MaxValue, new[] { 20 }));
+    }
+
+    [Test]
+    public void WalletSupportsBalancesAboveTheIntegerLimit()
+    {
+        var wallet = new CreditWallet(int.MaxValue);
+        Assert.That(wallet.TrySpend(10), Is.True);
+        wallet.AddPayout(200);
+        Assert.That(wallet.Balance, Is.EqualTo((long)int.MaxValue + 190));
+        wallet.Reset();
+        Assert.That(wallet.Balance, Is.EqualTo(int.MaxValue));
+    }
+
+    [Test]
+    public void WalletHandlesZeroCreditsAndRejectsInvalidAmounts()
+    {
+        var wallet = new CreditWallet(0);
+        Assert.That(wallet.TrySpend(1), Is.False);
+        wallet.AddPayout(0);
+        wallet.Reset();
+        Assert.That(wallet.Balance, Is.Zero);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new CreditWallet(-1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => wallet.TrySpend(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => wallet.AddPayout(-1));
+    }
 }
