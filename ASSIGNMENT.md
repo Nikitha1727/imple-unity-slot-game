@@ -61,6 +61,6 @@ The supplied local `Slot Machine.zip` artwork is included under `Assets/Art/Prov
 
 The implementation intentionally stays beginner friendly: three reels, four supplied symbols, one fixed bet, simulated credits, a payout table, a result message and a reset button. Optional bonuses and sound were not added. Reel motion is implemented in a coroutine, so the `Animations` folder is reserved and no Animator clips are needed.
 
-**Play online:** https://nikitha1727.github.io/imple-unity-slot-game/
+**Play online:** https://simple-slot-machine-play.leisurelykoi32.chatgpt.site/
 
 **Repository:** https://github.com/Nikitha1727/imple-unity-slot-game

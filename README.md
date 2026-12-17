@@ -1,10 +1,10 @@
 # Simple Unity Slot Game
 
-**[Play the game online](https://nikitha1727.github.io/imple-unity-slot-game/)**
+**[Play the game online](https://simple-slot-machine-play.leisurelykoi32.chatgpt.site/)**
 
 A small three-reel slot machine made with the supplied assignment artwork and Unity UI.
 
-**Included:** complete Unity project, saved game scene, reusable reel prefab, and a playable WebGL build in `Build/WebGL`. Unity tests pass: **7 EditMode + 1 PlayMode**. See [VALIDATION.md](VALIDATION.md).
+**Included:** complete Unity project, saved game scene, reusable reel prefab, and a playable WebGL build in `Build/WebGL`. Unity tests pass: **16 EditMode + 15 PlayMode**. See [VALIDATION.md](VALIDATION.md).
 
 Match all three **centre symbols** to win. Credits are simulated and reset when the game restarts.
 
@@ -36,7 +36,7 @@ Only the centre row counts. The partial symbols above and below are animation, n
 
 ## WebGL build
 
-The public game is hosted on GitHub Pages from the `gh-pages` branch. The same Unity-generated build is included below in `Build/WebGL`.
+The public game uses a neutral Sites address without the GitHub username. The same tested Unity-generated build is included in `Build/WebGL`.
 
 In Unity choose **Slot Game → Build WebGL**. The output goes into `Build/WebGL`.
 The menu uses uncompressed WebGL files so a simple HTTP server can serve them. It also applies the CSS in `Assets/UI/WebGLPage.css` so the desktop game fits smaller browser windows.
@@ -68,7 +68,7 @@ The game uses a few small classes with separate responsibilities:
 - `SlotGame`: selects independent results with Unity's integer `Random.Range`, coordinates reels, pays the wallet and updates the UI.
 - `SlotProjectSetup` (editor only): creates the initial scene and reusable Reel prefab and provides a WebGL build menu.
 
-Results are selected before animation. The strip moves each frame using `Time.deltaTime` and cubic ease-out. Reels finish at staggered times and land on exact symbol positions.
+Results are selected before animation. The strip moves each frame using `Time.unscaledDeltaTime` and cubic ease-out. Reels finish at staggered times and land on exact symbol positions.
 Spin and Reset are disabled during a spin. Spin is also disabled when credits are below the bet; Reset remains available afterwards.
 Unity's standard pseudo-random generator is suitable for this simulation; this is not a real-money gambling implementation.
 
@@ -151,3 +151,9 @@ The weights below are the assignment's evaluation weights, not a claimed score.
 | Git Commit History & Repo Quality | ★★★☆☆ | Separate progress commits, full Unity source, saved scene/prefab, WebGL build, README and verification reports. |
 | Bonus Features / Creative Additions | ★★☆☆☆ | Optional bonuses omitted to keep the project simple and beginner friendly. |
 | UI/UX Clarity | ★★☆☆☆ | One Spin button, fixed bet, credits, payout table, result message and Reset; controls lock during a spin and the browser page scales to fit. |
+
+## Edge-case checks
+
+The expanded suite passes **31 tests**. It checks all 64 symbol outcomes, all four real winning payouts, 48 reel transitions, zero credits, credits below a bet, 50 rapid spin/reset attempts, repeated resets, reload during a spin, disabled/re-enabled components and GameObjects, zero time scale, large balances, invalid reel arguments and 26 invalid Inspector configurations.
+
+Invalid configurations stop safely. An interrupted spin returns its bet once and allows play after re-enabling. Credit balances use `long` to avoid 32-bit overflow. Reel animation uses unscaled frame time, so a zero time scale cannot leave the controls locked. These fixes do not add extra gameplay features.

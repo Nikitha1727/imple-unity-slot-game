@@ -1,19 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-16 17:17:48Z" end-time="2026-12-16 17:17:51Z" duration="3.13798">
-  <test-suite type="TestSuite" id="1005" name="Slot Game" fullname="Slot Game" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:17:48Z" end-time="2026-12-16 17:17:51Z" duration="3.137980" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="15" result="Passed" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-16 20:08:52Z" end-time="2026-12-16 20:09:16Z" duration="23.6832856">
+  <test-suite type="TestSuite" id="1020" name="Slot Game" fullname="Slot Game" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-16 20:08:52Z" end-time="2026-12-16 20:09:16Z" duration="23.683286" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1003" name="SimpleSlots.PlayModeTests.dll" fullname="Library/ScriptAssemblies/SimpleSlots.PlayModeTests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:17:48Z" end-time="2026-12-16 17:17:51Z" duration="3.131764" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1018" name="SimpleSlots.PlayModeTests.dll" fullname="Library/ScriptAssemblies/SimpleSlots.PlayModeTests.dll" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-16 20:08:52Z" end-time="2026-12-16 20:09:16Z" duration="23.679396" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="17036" />
+        <property name="_PID" value="20478" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestFixture" id="1001" name="GameFlowTests" fullname="GameFlowTests" classname="GameFlowTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 17:17:48Z" end-time="2026-12-16 17:17:51Z" duration="3.130849" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestFixture" id="1001" name="CornerCaseTests" fullname="CornerCaseTests" classname="CornerCaseTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-16 20:08:52Z" end-time="2026-12-16 20:09:13Z" duration="21.176877" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-case id="1002" name="SpinChargesOnceStopsOnGridAndResetRestoresCredits" fullname="GameFlowTests.SpinChargesOnceStopsOnGridAndResetRestoresCredits" methodname="SpinChargesOnceStopsOnGridAndResetRestoresCredits" classname="GameFlowTests" runstate="Runnable" seed="601638541" result="Passed" start-time="2026-12-16 17:17:48Z" end-time="2026-12-16 17:17:51Z" duration="3.123337" asserts="0">
+        <test-case id="1005" name="BarsPayCorrectly" fullname="CornerCaseTests.BarsPayCorrectly" methodname="BarsPayCorrectly" classname="CornerCaseTests" runstate="Runnable" seed="616306417" result="Passed" start-time="2026-12-16 20:08:52Z" end-time="2026-12-16 20:09:12Z" duration="19.379285" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="BellsPayCorrectly" fullname="CornerCaseTests.BellsPayCorrectly" methodname="BellsPayCorrectly" classname="CornerCaseTests" runstate="Runnable" seed="1039044541" result="Passed" start-time="2026-12-16 20:09:12Z" end-time="2026-12-16 20:09:12Z" duration="0.083715" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="CherriesPayCorrectly" fullname="CornerCaseTests.CherriesPayCorrectly" methodname="CherriesPayCorrectly" classname="CornerCaseTests" runstate="Runnable" seed="818680096" result="Passed" start-time="2026-12-16 20:09:12Z" end-time="2026-12-16 20:09:12Z" duration="0.081525" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1007" name="CreditsBelowTheBetDisableSpin" fullname="CornerCaseTests.CreditsBelowTheBetDisableSpin" methodname="CreditsBelowTheBetDisableSpin" classname="CornerCaseTests" runstate="Runnable" seed="956839" result="Passed" start-time="2026-12-16 20:09:12Z" end-time="2026-12-16 20:09:12Z" duration="0.081587" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1008" name="DisabledComponentReturnsUnfinishedBet" fullname="CornerCaseTests.DisabledComponentReturnsUnfinishedBet" methodname="DisabledComponentReturnsUnfinishedBet" classname="CornerCaseTests" runstate="Runnable" seed="1136042580" result="Passed" start-time="2026-12-16 20:09:12Z" end-time="2026-12-16 20:09:12Z" duration="0.241816" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="DisabledObjectCanResumePlaying" fullname="CornerCaseTests.DisabledObjectCanResumePlaying" methodname="DisabledObjectCanResumePlaying" classname="CornerCaseTests" runstate="Runnable" seed="1900095147" result="Passed" start-time="2026-12-16 20:09:12Z" end-time="2026-12-16 20:09:12Z" duration="0.241391" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1011" name="EveryReelTransitionLandsOnTheChosenSprite" fullname="CornerCaseTests.EveryReelTransitionLandsOnTheChosenSprite" methodname="EveryReelTransitionLandsOnTheChosenSprite" classname="CornerCaseTests" runstate="Runnable" seed="102742910" result="Passed" start-time="2026-12-16 20:09:12Z" end-time="2026-12-16 20:09:13Z" duration="0.486416" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="InvalidInspectorSettingsFailWithoutNullReferenceErrors" fullname="CornerCaseTests.InvalidInspectorSettingsFailWithoutNullReferenceErrors" methodname="InvalidInspectorSettingsFailWithoutNullReferenceErrors" classname="CornerCaseTests" runstate="Runnable" seed="1613182533" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:13Z" duration="0.218669" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+SlotGame setup is invalid. Check reel, symbol, UI, credit and timing settings.
+]]></output>
+        </test-case>
+        <test-case id="1015" name="InvalidReelArgumentsDoNotStartOrOverlapSpins" fullname="CornerCaseTests.InvalidReelArgumentsDoNotStartOrOverlapSpins" methodname="InvalidReelArgumentsDoNotStartOrOverlapSpins" classname="CornerCaseTests" runstate="Runnable" seed="470271429" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:13Z" duration="0.012974" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1006" name="LastBetAndClickSpamCannotOverspend" fullname="CornerCaseTests.LastBetAndClickSpamCannotOverspend" methodname="LastBetAndClickSpamCannotOverspend" classname="CornerCaseTests" runstate="Runnable" seed="993322174" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:13Z" duration="0.081227" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="ReloadingDuringSpinStartsACleanSession" fullname="CornerCaseTests.ReloadingDuringSpinStartsACleanSession" methodname="ReloadingDuringSpinStartsACleanSession" classname="CornerCaseTests" runstate="Runnable" seed="2129761824" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:13Z" duration="0.018299" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="RepeatedResetsDoNotAddDuplicateCharges" fullname="CornerCaseTests.RepeatedResetsDoNotAddDuplicateCharges" methodname="RepeatedResetsDoNotAddDuplicateCharges" classname="CornerCaseTests" runstate="Runnable" seed="497549142" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:13Z" duration="0.081150" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="SevensPayCorrectly" fullname="CornerCaseTests.SevensPayCorrectly" methodname="SevensPayCorrectly" classname="CornerCaseTests" runstate="Runnable" seed="2090516642" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:13Z" duration="0.081120" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1010" name="SpinFinishesWhenTimeScaleIsZero" fullname="CornerCaseTests.SpinFinishesWhenTimeScaleIsZero" methodname="SpinFinishesWhenTimeScaleIsZero" classname="CornerCaseTests" runstate="Runnable" seed="1702177172" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:13Z" duration="0.081210" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1016" name="GameFlowTests" fullname="GameFlowTests" classname="GameFlowTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:16Z" duration="2.501803" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1017" name="SpinChargesOnceStopsOnGridAndResetRestoresCredits" fullname="GameFlowTests.SpinChargesOnceStopsOnGridAndResetRestoresCredits" methodname="SpinChargesOnceStopsOnGridAndResetRestoresCredits" classname="GameFlowTests" runstate="Runnable" seed="1655499082" result="Passed" start-time="2026-12-16 20:09:13Z" end-time="2026-12-16 20:09:16Z" duration="2.501338" asserts="0">
           <properties>
             <property name="_JOINTYPE" value="UnityCombinatorial" />
             <property name="retryIteration" value="0" />

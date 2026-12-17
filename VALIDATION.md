@@ -1,39 +1,52 @@
 # Validation
 
-Verified with Unity **6000.0.62f1**, Apple Silicon. Build and automated tests completed on 16 December 2026; final browser checks completed on 17 December 2026.
+Latest edge-case checks completed on 17 December 2026 with Unity **6000.0.62f1**, Apple Silicon.
 
 | Check | Result |
 | --- | --- |
-| Unity project import and script compilation | Passed |
-| Saved scene and prefab generation | Passed |
-| Unity EditMode tests | 7 passed, 0 failed |
-| Unity PlayMode test | 1 passed, 0 failed |
-| WebGL build | Succeeded |
-| Browser loading, spinning, credits and reset | Passed |
-| Smaller desktop browser layout | Complete game visible |
+| Unity project compilation | Passed |
+| EditMode tests | **16 passed, 0 failed** |
+| PlayMode tests | **15 passed, 0 failed** |
+| WebGL rebuild | Succeeded |
+| Neutral public hosting deployment | Succeeded |
+| Hosted browser spin, click protection and reset | Passed |
+| Browser layout at 1280×720 and 800×600 | Passed |
 
-The EditMode suite checks every one of the 64 possible outcomes and the payout rules, invalid inputs, bet deduction, gross payouts, insufficient credits and reset. The PlayMode test loads the real saved scene and checks duplicate-spin protection, disabled controls during a spin, exact reel alignment and reset.
+## Automated coverage
 
-Unity's test reports are saved in `Verification/EditMode.xml` and `Verification/PlayMode.xml`; absolute checkout paths have been normalized.
+The 31 tests cover:
 
-The final WebGL build is uncompressed and served over HTTP. A browser spin produced three Bells and correctly added 100 credits (980 → 1,080); Reset then restored 1,000 credits. Browser checks cover loading the supplied artwork, spinning, changing credit balances, and resetting to 1,000 credits. The page scales to keep the full game inside a smaller desktop window.
+- All 64 possible three-reel outcomes; exactly four winning combinations and correct gross payout totals.
+- All four winning symbols through the actual scene/controller, including the final displayed sprites and awarded credits.
+- All 48 start-to-target transitions across the three reels, with exact final alignment.
+- Exact last-bet spending, zero credits, a balance below the bet, and 50 rapid spin/reset attempts without overspending.
+- Repeated resets without duplicate button listeners or charges.
+- Disabling and re-enabling the controller or its GameObject during a spin: the unfinished bet is returned once and play can resume.
+- Reloading the scene during a spin without leftover state.
+- Completing a spin with `Time.timeScale = 0`.
+- Credit balances above the 32-bit integer limit, invalid wallet inputs and resetting the balance.
+- Invalid rule arguments and arithmetic overflow rather than negative/wrapped payouts.
+- Invalid reel arguments and prevention of overlapping direct reel spins.
+- 26 invalid Inspector configurations, including missing references, duplicate reels/buttons, missing symbols/sprites, bad counts, invalid payouts, insufficient starting credits, invalid timing, invalid cycle counts, and missing reel images/strip. These fail safely without null-reference errors.
 
-## Compiler issue resolved
+Unity reports are saved in `Verification/EditMode.xml` and `Verification/PlayMode.xml`. Absolute checkout paths are normalized. The exact browser-build hashes are recorded in `Verification/WebGL-SHA256.txt`.
 
-The previous command-line import failed because the restricted process launch prevented Unity's IL postprocessor from opening its local Unix socket. Running the official installed Editor with normal local process permissions resolved it. The compiler helper then responded successfully, and import, tests and builds completed. No compiler binaries, engine assemblies or system security settings were modified.
+## Fixes from this pass
+
+1. Validate required scene references and settings before enabling play. Destruction is safe even when UI references are missing.
+2. Store credit balances as `long` to avoid 32-bit overflow while keeping bets and payouts simple.
+3. Cancel interrupted spins, return the bet once, clear spinning state, and restore usable controls on re-enable.
+4. Use unscaled animation time so a zero time scale does not leave the spin locked.
+5. Reject invalid reel targets, timing and cycle values before starting animation.
+
+## Public game
+
+[Play the tested game](https://simple-slot-machine-play.leisurelykoi32.chatgpt.site). The URL contains no GitHub username. The full Unity source and identical WebGL build remain in the assignment repository.
+
+The hosted browser check loaded the artwork, started a spin, sent repeated Spin/Reset clicks during animation, confirmed only one 10-credit deduction, observed an aligned result, and restored 1,000 credits with Reset. Resizing to 800×600 kept all controls visible and functional.
 
 ## Reproduce
 
-Open the project in Unity 6000.0.62f1 with Web Build Support installed. Run both tabs in **Window → General → Test Runner**. Choose **Slot Game → Build WebGL** to rebuild. From the repository root, run:
+Open this project in Unity 6000.0.62f1 with Web Build Support. Run both tabs in **Window → General → Test Runner**. Choose **Slot Game → Build WebGL**, then run `python3 Tools/serve_webgl.py` from the repository root.
 
-```sh
-python3 Tools/serve_webgl.py
-```
-
-Open http://localhost:8000 in a desktop browser. Mobile browsers were not part of this validation.
-
-## Public deployment
-
-The game is deployed on GitHub Pages at [https://nikitha1727.github.io/imple-unity-slot-game/](https://nikitha1727.github.io/imple-unity-slot-game/). The `gh-pages` branch contains the browser files; `main` contains the full Unity project and the same build in `Build/WebGL`.
-
-The public HTTPS game was checked in a browser: the supplied artwork and payout table load, Spin deducts 10 credits, the reels stop aligned, the result appears, and Reset restores 1,000 credits.
+This is targeted coverage for the assignment and the discovered edge cases, not a proof of every possible engine/device state. Browser checks used a desktop browser; native mobile-device behavior and screen-reader access were not verified.
